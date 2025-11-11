@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCA 182 Deliverable - A4 Printable</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 20px;
+      font-family: 'Courier New', 'Consolas', monospace;
+      background: #0a0e27;
+      min-height: 100%;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(90deg, rgba(0, 102, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(rgba(0, 102, 255, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    /* A4 Paper dimensions at 96 DPI */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+      box-shadow: 0 0 40px rgba(0, 102, 255, 0.3), 0 0 80px rgba(0, 102, 255, 0.1);
+      padding: 15mm;
+      box-sizing: border-box;
+      page-break-after: always;
+      position: relative;
+      border: 2px solid #0066ff;
+    }
+
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(90deg, rgba(0, 102, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(rgba(0, 102, 255, 0.02) 1px, transparent 1px);
+      background-size: 10px 10px;
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      background: linear-gradient(135deg, #0066ff 0%, #00d4ff 100%);
+      padding: 40px 20px;
+      margin: -15mm -15mm 30px -15mm;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 3px solid #00d4ff;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+
+    .course-code {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+      font-family: 'Courier New', monospace;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+
+    .title {
+      font-size: 56px;
+      font-weight: 900;
+      margin: 10px 0;
+      letter-spacing: 4px;
+      font-family: 'Courier New', monospace;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    }
+
+    .date-box {
+      background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+      color: #ffffff;
+      padding: 20px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 22px;
+      margin: 30px 0;
+      border-radius: 0;
+      border: 3px solid #00d4ff;
+      letter-spacing: 2px;
+      font-family: 'Courier New', monospace;
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.3);
+      position: relative;
+    }
+
+    .date-box::before {
+      content: '>';
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 28px;
+      color: #00d4ff;
+    }
+
+    .date-box::after {
+      content: '<';
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 28px;
+      color: #00d4ff;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: bold;
+      color: #0066ff;
+      margin: 30px 0 20px 0;
+      padding-left: 15px;
+      border-left: 6px solid #00d4ff;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .section-title::before {
+      content: '// ';
+      color: #00d4ff;
+    }
+
+    .requirements {
+      margin: 20px 0;
+    }
+
+    .requirement-item {
+      display: flex;
+      align-items: flex-start;
+      margin: 15px 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #f8f9fb 0%, #e8f0ff 100%);
+      border-radius: 0;
+      border: 2px solid #0066ff;
+      border-left: 6px solid #00d4ff;
+      position: relative;
+      box-shadow: 4px 4px 0 rgba(0, 102, 255, 0.1);
+    }
+
+    .requirement-item::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 8px;
+      height: 8px;
+      background: #00d4ff;
+      box-shadow: 0 0 10px #00d4ff;
+    }
+
+    .requirement-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #0066ff;
+      margin-right: 20px;
+      min-width: 40px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .requirement-number::before {
+      content: '[';
+      color: #00d4ff;
+    }
+
+    .requirement-number::after {
+      content: ']';
+      color: #00d4ff;
+    }
+
+    .requirement-text {
+      font-size: 20px;
+      color: #1a1a1a;
+      font-weight: 600;
+      line-height: 1.4;
+      font-family: 'Courier New', monospace;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 3px dashed #0066ff;
+      font-size: 18px;
+      color: #0066ff;
+      font-weight: 500;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 1px;
+    }
+
+    .print-button {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #0066ff 0%, #00d4ff 100%);
+      color: white;
+      border: 2px solid #00d4ff;
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 0;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 102, 255, 0.5);
+      z-index: 1000;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 2px;
+    }
+
+    .print-button:hover {
+      background: linear-gradient(135deg, #00d4ff 0%, #0066ff 100%);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.7);
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      body::before {
+        display: none;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        border: none;
+      }
+
+      .page::before {
+        display: none;
+      }
+
+      .print-button {
+        display: none;
+      }
+
+      .header::before {
+        display: none;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><button class="print-button" onclick="window.print()">🖨️ Print 2 Copies</button>
+  <div class="page">
+   <div class="header">
+    <div class="course-code" id="courseCode">
+     BCA 182
+    </div>
+    <h1 class="title" id="mainTitle">DELIVERABLE</h1>
+   </div>
+   <div class="date-box" id="dateBox">
+    📅 FINAL PRESENTATION DATE<br>
+    DECEMBER 9, TUESDAY EVENING
+   </div>
+   <h2 class="section-title" id="sectionTitle">What to Prepare:</h2>
+   <div class="requirements">
+    <div class="requirement-item">
+     <div class="requirement-number">
+      1
+     </div>
+     <div class="requirement-text" id="requirement1">
+      Your Project
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      2
+     </div>
+     <div class="requirement-text" id="requirement2">
+      Showcase project
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      3
+     </div>
+     <div class="requirement-text" id="requirement3">
+      Printed poster (tarp)
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      4
+     </div>
+     <div class="requirement-text" id="requirement4">
+      Printed poster (miniature)
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      5
+     </div>
+     <div class="requirement-text" id="requirement5">
+      Printed journal research paper A4 size two copies
+     </div>
+    </div>
+   </div>
+   <div class="footer" id="footerText">
+    Be prepared and good luck! 🎓
+   </div>
+  </div>
+  <div class="page">
+   <div class="header">
+    <div class="course-code" id="courseCode2">
+     BCA 182
+    </div>
+    <h1 class="title" id="mainTitle2">DELIVERABLE</h1>
+   </div>
+   <div class="date-box" id="dateBox2">
+    📅 FINAL PRESENTATION DATE<br>
+    DECEMBER 9, 4:30 PM
+   </div>
+   <h2 class="section-title" id="sectionTitle2">What to Prepare:</h2>
+   <div class="requirements">
+    <div class="requirement-item">
+     <div class="requirement-number">
+      1
+     </div>
+     <div class="requirement-text" id="requirement1_2">
+      Your Project
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      2
+     </div>
+     <div class="requirement-text" id="requirement2_2">
+      Showcase project
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      3
+     </div>
+     <div class="requirement-text" id="requirement3_2">
+      Printed poster (tarp)
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      4
+     </div>
+     <div class="requirement-text" id="requirement4_2">
+      Printed poster (miniature)
+     </div>
+    </div>
+    <div class="requirement-item">
+     <div class="requirement-number">
+      5
+     </div>
+     <div class="requirement-text" id="requirement5_2">
+      Printed journal research paper A4 size two copies
+     </div>
+    </div>
+   </div>
+   <div class="footer" id="footerText2">
+    Be prepared and good luck! 🎓
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#ffffff",
+      accent_color: "#0066ff",
+      text_color: "#1a1a1a",
+      surface_color: "#f8f9fb",
+      highlight_color: "#0052cc",
+      font_family: "Arial",
+      font_size: 16,
+      course_code: "BCA 182",
+      title: "DELIVERABLE",
+      presentation_date: "DECEMBER 9, 4:30 PM",
+      section_title: "What to Prepare:",
+      requirement_1: "Your Project",
+      requirement_2: "Showcase project",
+      requirement_3: "Printed poster (tarp)",
+      requirement_4: "Printed poster (miniature)",
+      requirement_5: "Printed journal research paper A4 size two copies",
+      footer_text: "Be prepared and good luck! 🎓"
+    };
+
+    async function onConfigChange(config) {
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const highlightColor = config.highlight_color || defaultConfig.highlight_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      document.querySelector('.header').style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${highlightColor} 100%)`;
+      document.querySelector('.date-box').style.background = accentColor;
+      document.querySelectorAll('.requirement-item').forEach(el => {
+        el.style.background = surfaceColor;
+        el.style.borderLeftColor = backgroundColor;
+      });
+      document.querySelector('.section-title').style.borderLeftColor = backgroundColor;
+      document.querySelectorAll('.requirement-number').forEach(el => {
+        el.style.color = backgroundColor;
+      });
+
+      const baseFontStack = 'sans-serif';
+      document.body.style.fontFamily = `${fontFamily}, ${baseFontStack}`;
+
+      document.querySelector('.course-code').style.fontSize = `${fontSize * 1.5}px`;
+      document.querySelector('.title').style.fontSize = `${fontSize * 3.5}px`;
+      document.querySelector('.date-box').style.fontSize = `${fontSize * 1.375}px`;
+      document.querySelector('.section-title').style.fontSize = `${fontSize * 1.75}px`;
+      document.querySelectorAll('.requirement-text').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.25}px`;
+      });
+      document.querySelector('.footer').style.fontSize = `${fontSize * 1.125}px`;
+
+      document.getElementById('courseCode').textContent = config.course_code || defaultConfig.course_code;
+      document.getElementById('mainTitle').textContent = config.title || defaultConfig.title;
+      document.getElementById('dateBox').innerHTML = `📅 FINAL PRESENTATION DATE<br>${config.presentation_date || defaultConfig.presentation_date}`;
+      document.getElementById('sectionTitle').textContent = config.section_title || defaultConfig.section_title;
+      document.getElementById('requirement1').textContent = config.requirement_1 || defaultConfig.requirement_1;
+      document.getElementById('requirement2').textContent = config.requirement_2 || defaultConfig.requirement_2;
+      document.getElementById('requirement3').textContent = config.requirement_3 || defaultConfig.requirement_3;
+      document.getElementById('requirement4').textContent = config.requirement_4 || defaultConfig.requirement_4;
+      document.getElementById('requirement5').textContent = config.requirement_5 || defaultConfig.requirement_5;
+      document.getElementById('footerText').textContent = config.footer_text || defaultConfig.footer_text;
+
+      // Update second copy
+      document.getElementById('courseCode2').textContent = config.course_code || defaultConfig.course_code;
+      document.getElementById('mainTitle2').textContent = config.title || defaultConfig.title;
+      document.getElementById('dateBox2').innerHTML = `📅 FINAL PRESENTATION DATE<br>${config.presentation_date || defaultConfig.presentation_date}`;
+      document.getElementById('sectionTitle2').textContent = config.section_title || defaultConfig.section_title;
+      document.getElementById('requirement1_2').textContent = config.requirement_1 || defaultConfig.requirement_1;
+      document.getElementById('requirement2_2').textContent = config.requirement_2 || defaultConfig.requirement_2;
+      document.getElementById('requirement3_2').textContent = config.requirement_3 || defaultConfig.requirement_3;
+      document.getElementById('requirement4_2').textContent = config.requirement_4 || defaultConfig.requirement_4;
+      document.getElementById('requirement5_2').textContent = config.requirement_5 || defaultConfig.requirement_5;
+      document.getElementById('footerText2').textContent = config.footer_text || defaultConfig.footer_text;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.accent_color || defaultConfig.accent_color,
+              set: (value) => {
+                config.accent_color = value;
+                window.elementSdk.setConfig({ accent_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.highlight_color || defaultConfig.highlight_color,
+              set: (value) => {
+                config.highlight_color = value;
+                window.elementSdk.setConfig({ highlight_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["course_code", config.course_code || defaultConfig.course_code],
+          ["title", config.title || defaultConfig.title],
+          ["presentation_date", config.presentation_date || defaultConfig.presentation_date],
+          ["section_title", config.section_title || defaultConfig.section_title],
+          ["requirement_1", config.requirement_1 || defaultConfig.requirement_1],
+          ["requirement_2", config.requirement_2 || defaultConfig.requirement_2],
+          ["requirement_3", config.requirement_3 || defaultConfig.requirement_3],
+          ["requirement_4", config.requirement_4 || defaultConfig.requirement_4],
+          ["requirement_5", config.requirement_5 || defaultConfig.requirement_5],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99cc7206a742f882',t:'MTc2Mjg1MDAxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
